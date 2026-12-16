@@ -36,9 +36,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_gestion_veterinaria IS
         ELSE
             RETURN 1;
         END IF;
-    EXCEPTION
-        WHEN OTHERS THEN
-            RETURN 0;
+    -- Sin WHEN OTHERS: si falla la consulta, el error sube al programa que llama
     END fnc_validar_disponibilidad_vet;
     FUNCTION fnc_calcular_total_factura (
         p_id_factura IN NUMBER
@@ -50,9 +48,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_gestion_veterinaria IS
         FROM Detalle_Factura
         WHERE id_factura = p_id_factura;
         RETURN v_total;
-    EXCEPTION
-        WHEN OTHERS THEN
-            RETURN 0;
+    -- Sin WHEN OTHERS: un error real no debe disfrazarse como total 0
     END fnc_calcular_total_factura;
     PROCEDURE prc_agendar_cita (
         p_id_mascota  IN NUMBER,

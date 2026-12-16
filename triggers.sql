@@ -1,5 +1,7 @@
+-- Solo BEFORE INSERT: si se dispara en UPDATE, el SELECT sobre Citas provoca
+-- ORA-04091 (tabla mutante). Para los UPDATE responde la restricción uk_cita_emp_fecha.
 CREATE OR REPLACE TRIGGER trg_evitar_cita_duplicada
-BEFORE INSERT OR UPDATE ON Citas
+BEFORE INSERT ON Citas
 FOR EACH ROW
 DECLARE
     v_existe NUMBER := 0;
@@ -9,7 +11,7 @@ BEGIN
     FROM Citas
     WHERE id_empleado = :NEW.id_empleado
       AND fecha_hora = :NEW.fecha_hora
-      AND id_cita <> NVL(:NEW.id_cita, -1);
+      AND id_cita <> NVL(:NEW.id_cita, -1);  -- (por si se inserta con id explícito)
     IF v_existe > 0 THEN
         RAISE_APPLICATION_ERROR(-20003, 'VALIDACION EN TRIGGER: El empleado ' || :NEW.id_empleado || 
                                 ' ya tiene asignada una cita en la fecha/hora: ' || 

@@ -16,9 +16,7 @@ BEGIN
     ELSE
         RETURN 1;
     END IF;
-EXCEPTION
-    WHEN OTHERS THEN
-        RETURN 0;
+-- Sin WHEN OTHERS: si falla la consulta, el error sube al programa que llama
 END fnc_validar_disponibilidad_vet;
 /
 
@@ -33,11 +31,8 @@ BEGIN
     FROM Detalle_Factura
     WHERE id_factura = p_id_factura;
     RETURN v_total;
-EXCEPTION
-    WHEN NO_DATA_FOUND THEN
-        RETURN 0;
-    WHEN OTHERS THEN
-        RETURN 0;
+-- SUM con NVL siempre devuelve una fila, por eso no se captura NO_DATA_FOUND.
+-- Sin WHEN OTHERS: un error real no debe disfrazarse como total 0
 END fnc_calcular_total_factura;
 /
 ----------------------------------------------- PROCEDIMIENTOS:
